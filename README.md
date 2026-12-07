@@ -62,7 +62,7 @@ bluestock_mf_capstone/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone the repository
 ```bash
