@@ -44,3 +44,4 @@ config_local.py
 
 # Reports (regenerate from scripts)
 # reports/Final_Report.pdf  ← Keep final report in git
+*.mp4 

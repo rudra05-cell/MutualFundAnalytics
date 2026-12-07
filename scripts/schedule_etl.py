@@ -1,20 +1,3 @@
-"""
-Bluestock Fintech — Bonus B1: Scheduled ETL
-Auto-fetches live NAV from mfapi.in every weekday at 8 PM
-and appends to the SQLite database.
-
-HOW TO RUN (always-on):
-  python scripts/schedule_etl.py
-
-HOW TO RUN AS A CRON JOB (Linux/Mac):
-  crontab -e
-  Add line:  0 20 * * 1-5 /usr/bin/python3 /path/to/scripts/schedule_etl.py
-
-WINDOWS TASK SCHEDULER:
-  Action: python scripts/schedule_etl.py
-  Trigger: Daily at 8:00 PM, weekdays only
-"""
-
 import sqlite3, time, logging
 from pathlib import Path
 from datetime import datetime

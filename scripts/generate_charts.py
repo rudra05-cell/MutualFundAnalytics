@@ -1,9 +1,3 @@
-"""
-Bluestock Fintech — Day 3+4: generate_charts.py
-Generate all 15+ EDA and performance charts as PNG files.
-Run: python scripts/generate_charts.py
-"""
-
 import sqlite3, warnings
 from pathlib import Path
 import pandas as pd
@@ -47,7 +41,7 @@ def save(fig, name):
     p = CHARTS_DIR / f"{name}.png"
     fig.savefig(p, dpi=130, bbox_inches="tight")
     plt.close(fig)
-    print(f"  ✅  {name}.png")
+    print(f" {name}.png")
 
 
 # ── C1: NAV Trends — 8 flagship schemes ─────────────────────

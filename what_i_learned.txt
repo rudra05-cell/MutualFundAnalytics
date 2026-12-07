@@ -1,0 +1,110 @@
+"""
+Bluestock Fintech — Mutual Fund Analytics Capstone
+Day 1: data_ingestion.py
+
+PURPOSE:
+  Load all 10 raw CSV datasets, print shape/dtypes/head,
+  flag anomalies, and produce a data-quality report.
+
+HOW TO RUN:
+  python scripts/data_ingestion.py
+
+WHAT YOU'LL LEARN:
+  - How to load multiple CSVs in a loop with robust error handling
+  - How to detect data quality issues automatically (nulls,
+    duplicates, type mismatches) — the kind of thing that
+    impresses senior data engineers
+  - How to write a compact but professional data-quality report
+
+"""
+
+"""
+Bluestock Fintech — Mutual Fund Analytics Capstone
+Day 1: live_nav_fetch.py
+
+PURPOSE:
+  Fetch live / historical NAV data from the free mfapi.in API
+  for 6 key schemes and save each as a CSV in data/raw/.
+
+API ENDPOINT:
+  GET https://api.mfapi.in/mf/{scheme_code}
+  Returns JSON: { status: "SUCCESS", meta: {...}, data: [{date, nav}, ...] }
+  No authentication required. Rate limit: ~10 requests/second.
+
+HOW TO RUN:
+  python scripts/live_nav_fetch.py
+
+WHAT YOU'LL LEARN:
+  - How to call a real-world REST API from Python
+  - Robust error handling (timeouts, HTTP errors, bad JSON)
+  - How to normalise the JSON response into a clean DataFrame
+  - Why you save API responses to disk immediately (so you
+    don't hammer the API every time you re-run analysis)
+
+"""
+
+"""
+Bluestock Fintech — Day 2: etl_pipeline.py
+Clean all 10 datasets and load into SQLite star schema.
+Run: python scripts/etl_pipeline.py
+"""
+
+"""
+Bluestock Fintech — Day 3+4: generate_charts.py
+Generate all 15+ EDA and performance charts as PNG files.
+Run: python scripts/generate_charts.py
+"""
+
+"""
+Bluestock Fintech — Day 4+5: compute_metrics.py
+Compute CAGR, Sharpe, Sortino, Alpha, Beta, MaxDrawdown, VaR, CVaR.
+Run: python scripts/compute_metrics.py
+"""
+
+"""
+Bluestock Fintech — Day 6: recommender.py
+Simple rule-based fund recommendation engine.
+Run: python scripts/recommender.py
+"""
+
+Bluestock Fintech - Day7: done ppt and report
+also all delivery of bonus.Some work some not but ok i am an beginner
+
+"""
+Bluestock Fintech — Bonus B1: Scheduled ETL
+Auto-fetches live NAV from mfapi.in every weekday at 8 PM
+and appends to the SQLite database.
+
+HOW TO RUN (always-on):
+  python scripts/schedule_etl.py
+
+HOW TO RUN AS A CRON JOB (Linux/Mac):
+  crontab -e
+  Add line:  0 20 * * 1-5 /usr/bin/python3 /path/to/scripts/schedule_etl.py
+
+WINDOWS TASK SCHEDULER:
+  Action: python scripts/schedule_etl.py
+  Trigger: Daily at 8:00 PM, weekdays only
+"""
+
+"""
+Bluestock Fintech — Bonus B5: Automated HTML Email Report Generator
+Generates a weekly mutual fund performance summary as a styled HTML email
+and optionally sends it via Gmail SMTP.
+
+HOW TO GENERATE HTML (no email):
+  python scripts/email_report.py --html-only
+
+HOW TO SEND EMAIL:
+  1. Set environment variables:
+       export EMAIL_FROM="your_gmail@gmail.com"
+       export EMAIL_PASS="your_app_password"      # Gmail App Password
+       export EMAIL_TO="recipient@example.com"
+  2. Run: python scripts/email_report.py
+
+GMAIL APP PASSWORD:
+  Google Account → Security → 2-Step Verification → App Passwords
+  Create one for "Mail" and use it as EMAIL_PASS (NOT your Gmail login password)
+
+"""
+

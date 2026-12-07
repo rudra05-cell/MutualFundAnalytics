@@ -1,9 +1,3 @@
-"""
-Bluestock Fintech — Day 2: etl_pipeline.py
-Clean all 10 datasets and load into SQLite star schema.
-Run: python scripts/etl_pipeline.py
-"""
-
 import sqlite3
 from pathlib import Path
 import pandas as pd
@@ -26,7 +20,7 @@ def clean_fund_master():
     df["scheme_name"]   = df["scheme_name"].str.strip()
     df["risk_category"] = df["risk_category"].str.strip()
     df["expense_ratio_pct"] = df["expense_ratio_pct"].clip(0.05, 3.0)
-    print(f"  dim_fund           :    {len(df):>3} rows  ✅")
+    print(f"  dim_fund           :    {len(df):>3} rows")
     return df
 
 
@@ -50,14 +44,14 @@ def clean_nav_history():
 
     df["daily_return_pct"] = (df.groupby("amfi_code")["nav"]
                                 .pct_change().round(6))
-    print(f"  fact_nav           : {len(df):>6} rows  ✅  (ffill + daily_return)")
+    print(f"  fact_nav           : {len(df):>6} rows(ffill + daily_return)")
     return df
 
 
 def clean_aum():
     df = pd.read_csv(RAW_DIR / "03_aum_by_fund_house.csv", parse_dates=["date"])
     df.drop_duplicates(inplace=True)
-    print(f"  fact_aum           :    {len(df):>3} rows  ✅")
+    print(f"  fact_aum           :    {len(df):>3} rows")
     return df
 
 
@@ -65,7 +59,7 @@ def clean_sip_inflows():
     df = pd.read_csv(RAW_DIR / "04_monthly_sip_inflows.csv", parse_dates=["month"])
     df.sort_values("month", inplace=True)
     df.reset_index(drop=True, inplace=True)
-    print(f"  fact_sip_industry  :    {len(df):>3} rows  ✅")
+    print(f"  fact_sip_industry  :    {len(df):>3} rows")
     return df
 
 
@@ -73,14 +67,14 @@ def clean_category_inflows():
     df = pd.read_csv(RAW_DIR / "05_category_inflows.csv", parse_dates=["month"])
     df.drop_duplicates(inplace=True)
     df["category"] = df["category"].str.strip()
-    print(f"  fact_category_inflows: {len(df):>3} rows  ✅")
+    print(f"  fact_category_inflows: {len(df):>3} rows")
     return df
 
 
 def clean_folio_count():
     df = pd.read_csv(RAW_DIR / "06_industry_folio_count.csv", parse_dates=["month"])
     df.drop_duplicates(inplace=True)
-    print(f"  fact_folio_count   :    {len(df):>3} rows  ✅")
+    print(f"  fact_folio_count   :    {len(df):>3} rows")
     return df
 
 
@@ -92,7 +86,7 @@ def clean_scheme_performance():
                "std_dev_ann_pct","max_drawdown_pct","expense_ratio_pct"]
     for col in numeric:
         df[col] = pd.to_numeric(df[col], errors="coerce")
-    print(f"  fact_performance   :    {len(df):>3} rows  ✅")
+    print(f"  fact_performance   :    {len(df):>3} rows")
     return df
 
 
@@ -104,7 +98,7 @@ def clean_transactions():
     df["transaction_type"] = df["transaction_type"].str.strip().str.title()
     df["kyc_status"]       = df["kyc_status"].str.strip()
     df["city_tier"]        = df["city_tier"].str.upper().str.strip()
-    print(f"  fact_transactions  : {len(df):>6} rows  ✅")
+    print(f"  fact_transactions  : {len(df):>6} rows")
     return df
 
 
@@ -113,7 +107,7 @@ def clean_portfolio():
                      parse_dates=["portfolio_date"])
     df.drop_duplicates(inplace=True)
     df["weight_pct"] = df["weight_pct"].clip(0, 100)
-    print(f"  fact_portfolio     :   {len(df):>4} rows  ✅")
+    print(f"  fact_portfolio     :   {len(df):>4} rows")
     return df
 
 
@@ -124,7 +118,7 @@ def clean_benchmarks():
     df.sort_values(["index_name", "date"], inplace=True)
     df["daily_return_pct"] = (df.groupby("index_name")["close_value"]
                                 .pct_change().round(6))
-    print(f"  fact_benchmarks    : {len(df):>6} rows  ✅")
+    print(f"  fact_benchmarks    : {len(df):>6} rows")
     return df
 
 
@@ -139,7 +133,7 @@ def build_dim_date():
     df["is_weekday"]  = (df["date"].dt.weekday < 5).astype(int)
     df["fy_year"]     = df["date"].apply(
         lambda d: d.year if d.month >= 4 else d.year - 1)
-    print(f"  dim_date           : {len(df):>6} rows  ✅")
+    print(f"  dim_date           : {len(df):>6} rows")
     return df
 
 
@@ -193,7 +187,7 @@ def run_etl():
     save_processed(tables)
 
     print(f"\n{sep}")
-    print("  Day 2: ETL Complete ✅")
+    print("  Day 2: ETL Complete")
     print(sep)
     return tables
 

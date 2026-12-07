@@ -1,23 +1,3 @@
-"""
-Bluestock Fintech — Bonus B5: Automated HTML Email Report Generator
-Generates a weekly mutual fund performance summary as a styled HTML email
-and optionally sends it via Gmail SMTP.
-
-HOW TO GENERATE HTML (no email):
-  python scripts/email_report.py --html-only
-
-HOW TO SEND EMAIL:
-  1. Set environment variables:
-       export EMAIL_FROM="your_gmail@gmail.com"
-       export EMAIL_PASS="your_app_password"      # Gmail App Password
-       export EMAIL_TO="recipient@example.com"
-  2. Run: python scripts/email_report.py
-
-GMAIL APP PASSWORD:
-  Google Account → Security → 2-Step Verification → App Passwords
-  Create one for "Mail" and use it as EMAIL_PASS (NOT your Gmail login password)
-"""
-
 import os, sqlite3, smtplib, sys
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -103,7 +83,7 @@ def build_html(perf, sip, folio, metrics) -> str:
 <body>
 <div class="wrap">
   <div class="hdr">
-    <h1>📊 Bluestock Fintech — Weekly MF Report</h1>
+    <h1>Bluestock Fintech — Weekly MF Report</h1>
     <p>Mutual Fund Analytics Platform  |  Generated: {today}</p>
   </div>
 
@@ -116,7 +96,7 @@ def build_html(perf, sip, folio, metrics) -> str:
   </div>
 
   <div class="sec">
-    <h2>🏆 Top 5 Funds — Composite Scorecard</h2>
+    <h2>Top 5 Funds — Composite Scorecard</h2>
     <table>
       <tr><th>Fund</th><th>3yr CAGR</th><th>Sharpe</th><th>Alpha</th><th>Score/100</th></tr>
       {top5_rows}
@@ -124,7 +104,7 @@ def build_html(perf, sip, folio, metrics) -> str:
   </div>
 
   <div class="sec">
-    <h2>📈 Risk-Return Summary — Top 5 by Sharpe</h2>
+    <h2>Risk-Return Summary — Top 5 by Sharpe</h2>
     <table>
       <tr><th>Fund</th><th>1yr Return</th><th>3yr CAGR</th><th>Sharpe</th><th>Max DD</th></tr>
       {perf_rows}
@@ -132,7 +112,7 @@ def build_html(perf, sip, folio, metrics) -> str:
   </div>
 
   <div class="sec">
-    <h2>💡 Key Insights This Week</h2>
+    <h2>Key Insights This Week</h2>
     <div class="insight">
       <b>SIP Momentum:</b> Latest monthly SIP inflow was ₹{latest['sip_inflow_crore']:,} Cr.
       Active SIP accounts stand at {latest['active_sip_accounts_crore']:.2f} crore, reflecting sustained retail participation.
@@ -171,7 +151,7 @@ def send_email(html: str, subject: str):
     to_addr   = os.environ.get("EMAIL_TO")
 
     if not all([from_addr, password, to_addr]):
-        print("⚠  EMAIL_FROM / EMAIL_PASS / EMAIL_TO not set in environment.")
+        print("  EMAIL_FROM / EMAIL_PASS / EMAIL_TO not set in environment.")
         print("   HTML report saved to reports/weekly_report.html")
         return False
 
@@ -184,7 +164,7 @@ def send_email(html: str, subject: str):
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(from_addr, password)
         server.sendmail(from_addr, to_addr, msg.as_string())
-    print(f"✅ Email sent to {to_addr}")
+    print(f"Email sent to {to_addr}")
     return True
 
 
@@ -196,7 +176,7 @@ if __name__ == "__main__":
 
     # Always save HTML locally
     OUT_HTML.write_text(html, encoding="utf-8")
-    print(f"✅ HTML report saved → {OUT_HTML}")
+    print(f"HTML report saved → {OUT_HTML}")
     print(f"   Size: {OUT_HTML.stat().st_size // 1024} KB")
 
     # Try email unless --html-only flag

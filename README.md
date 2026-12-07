@@ -140,6 +140,7 @@ All data sourced from publicly available AMFI India, mfapi.in, NSE/BSE data.
 | 3 | Investor Analytics — Geography, demographics |
 | 4 | SIP & Market Trends — Category inflows, Nifty correlation |
 
+
 ---
 
 ## Database Schema
@@ -155,12 +156,14 @@ fact_aum          -- 90 rows: quarterly AUM
 fact_sip_industry -- 48 rows: monthly SIP stats
 ```
 
-> **Note:** `*.db` files are in `.gitignore`. To recreate the database,
+>  **Note:** `*.db` files are in `.gitignore`. To recreate the database,
 > run `python scripts/etl_pipeline.py` after cloning.
 
 ---
 
-**Rudra Pawar**
+## Author
+
+**[Your Name]**
 Data Analyst Intern — Bluestock Fintech Pvt. Ltd.
 Capstone Project — June 2026
 

@@ -1,26 +1,3 @@
-"""
-============================================================
-Bluestock Fintech — Mutual Fund Analytics Capstone
-Day 1: data_ingestion.py
-
-PURPOSE:
-  Load all 10 raw CSV datasets, print shape/dtypes/head,
-  flag anomalies, and produce a data-quality report.
-
-HOW TO RUN:
-  python scripts/data_ingestion.py
-
-WHAT YOU'LL LEARN:
-  - How to load multiple CSVs in a loop with robust error handling
-  - How to detect data quality issues automatically (nulls,
-    duplicates, type mismatches) — the kind of thing that
-    impresses senior data engineers
-  - How to write a compact but professional data-quality report
-
-AUTHOR: Bluestock Fintech Internship Capstone 2026
-============================================================
-"""
-
 import os
 import sys
 from pathlib import Path
@@ -198,7 +175,7 @@ def run_ingestion() -> dict[str, pd.DataFrame]:
 
         # ── Print dataset profile ────────────────────────────
         print(f"\n{'─'*65}")
-        print(f"  📁  {ds['key'].upper().replace('_', ' ')}")
+        print(f"   {ds['key'].upper().replace('_', ' ')}")
         print(f"  {ds['desc']}")
         print(f"{'─'*65}")
         print(f"  Shape      : {df.shape[0]:,} rows  ×  {df.shape[1]} columns")
@@ -231,7 +208,7 @@ def run_ingestion() -> dict[str, pd.DataFrame]:
             for issue, detail in anomalies.items():
                 print(f"    [{issue}]: {detail}")
         else:
-            print("\n  ✅ No anomalies detected")
+            print("\n   No anomalies detected")
 
     # ── Final data-quality summary ───────────────────────────
     print(f"\n{separator}")
@@ -244,7 +221,7 @@ def run_ingestion() -> dict[str, pd.DataFrame]:
     print(f"  Issues found    : {issues}")
     print()
     for ds_key, anomalies in quality_report.items():
-        status = "✅ CLEAN" if not anomalies else f"⚠  {len(anomalies)} issue(s)"
+        status = " CLEAN" if not anomalies else f"⚠  {len(anomalies)} issue(s)"
         print(f"    {ds_key:<30} {status}")
 
     # ── AMFI code validation ─────────────────────────────────
@@ -266,9 +243,9 @@ def run_ingestion() -> dict[str, pd.DataFrame]:
         print(f"  nav_history codes : {len(nav_codes)}")
 
         if not missing_in_nav:
-            print("  ✅ All fund_master codes are present in nav_history")
+            print("  All fund_master codes are present in nav_history")
         else:
-            print(f"  ❌ {len(missing_in_nav)} codes in fund_master MISSING from nav_history:")
+            print(f" {len(missing_in_nav)} codes in fund_master MISSING from nav_history:")
             print(f"     {sorted(missing_in_nav)}")
 
         if extra_in_nav:
@@ -277,7 +254,7 @@ def run_ingestion() -> dict[str, pd.DataFrame]:
         print("  [SKIP] fund_master or nav_history not loaded")
 
     print(f"\n{separator}")
-    print("  Day 1 Ingestion Complete ✅")
+    print("  Day 1 Ingestion Complete")
     print(separator)
 
     return dataframes

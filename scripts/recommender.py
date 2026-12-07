@@ -1,9 +1,3 @@
-"""
-Bluestock Fintech — Day 6: recommender.py
-Simple rule-based fund recommendation engine.
-Run: python scripts/recommender.py
-"""
-
 from pathlib import Path
 import sqlite3
 import pandas as pd
@@ -186,5 +180,5 @@ if __name__ == "__main__":
     print(hhi[["scheme_name","hhi","concentration"]].head(10).to_string(index=False))
 
     print(f"\n{sep}")
-    print("  Day 6: Advanced Analytics Complete ✅")
+    print("  Day 6: Advanced Analytics Complete")
     print(sep)

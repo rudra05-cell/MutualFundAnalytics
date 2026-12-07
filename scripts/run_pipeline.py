@@ -1,19 +1,3 @@
-"""
-============================================================
-Bluestock Fintech — Master Pipeline Runner
-Run EVERYTHING with one command:
-  python scripts/run_pipeline.py
-
-Steps executed:
-  1. Data Ingestion    — load & validate all 10 CSVs
-  2. ETL Pipeline      — clean + load into SQLite (11 tables)
-  3. Compute Metrics   — Sharpe, Alpha, Beta, VaR, Scorecard
-  4. Advanced Analytics— cohort, SIP continuity, HHI
-  5. Generate Charts   — 17 PNG charts
-  6. Email Report      — HTML weekly summary (--html-only)
-============================================================
-"""
-
 import sys, time
 from pathlib import Path
 
@@ -23,14 +7,14 @@ sys.path.insert(0, str(BASE_DIR / "scripts"))
 
 def run_step(name, fn):
     print(f"\n{'='*65}")
-    print(f"  ▶  {name}")
+    print(f"  {name}")
     print("="*65)
     t0 = time.time()
     try:
         fn()
-        print(f"\n  ✅  Done in {time.time()-t0:.1f}s")
+        print(f"\n Done in {time.time()-t0:.1f}s")
     except Exception as e:
-        print(f"\n  ❌  FAILED: {e}")
+        print(f"\n FAILED: {e}")
         raise
 
 
@@ -123,13 +107,13 @@ if __name__ == "__main__":
         ax2.set_title("Max-Sharpe Portfolio Weights",fontweight="bold")
         for ax in [ax1,ax2]: ax.set_facecolor("#F8FAFC"); [ax.spines[s].set_visible(False) for s in ["top","right"]]
         plt.tight_layout(); plt.savefig(CHD/"B4_efficient_frontier.png",dpi=130,bbox_inches="tight"); plt.close()
-        print("  ✅  B3_monte_carlo.png + B4_efficient_frontier.png")
+        print("  B3_monte_carlo.png + B4_efficient_frontier.png")
         # HTML Email
         perf_d, sip_d, folio_d, metrics_d = load_data()
         html = build_html(perf_d, sip_d, folio_d, metrics_d)
         out  = BASE_DIR/"reports/weekly_report.html"
         out.write_text(html, encoding="utf-8")
-        print(f"  ✅  weekly_report.html saved")
+        print(f"  weekly_report.html saved")
 
     run_step("1. Data Ingestion",      run_ingestion)
     run_step("2. ETL Pipeline",        run_etl)
@@ -139,7 +123,7 @@ if __name__ == "__main__":
     run_step("6. Bonus + Email HTML",  gen_email)
 
     print(f"\n{'='*65}")
-    print("  🎉  COMPLETE — Bluestock MF Capstone Pipeline Finished!")
+    print("  COMPLETE — Bluestock MF Capstone Pipeline Finished!")
     print(f"  DB      : {BASE_DIR/'data/db/bluestock_mf.db'}")
     print(f"  Charts  : {BASE_DIR/'reports/charts'}  (17 PNGs)")
     print(f"  Report  : {BASE_DIR/'reports/Final_Report.pdf'}")

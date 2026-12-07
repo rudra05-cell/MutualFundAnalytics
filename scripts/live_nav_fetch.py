@@ -1,31 +1,3 @@
-"""
-============================================================
-Bluestock Fintech — Mutual Fund Analytics Capstone
-Day 1: live_nav_fetch.py
-
-PURPOSE:
-  Fetch live / historical NAV data from the free mfapi.in API
-  for 6 key schemes and save each as a CSV in data/raw/.
-
-API ENDPOINT:
-  GET https://api.mfapi.in/mf/{scheme_code}
-  Returns JSON: { status: "SUCCESS", meta: {...}, data: [{date, nav}, ...] }
-  No authentication required. Rate limit: ~10 requests/second.
-
-HOW TO RUN:
-  python scripts/live_nav_fetch.py
-
-WHAT YOU'LL LEARN:
-  - How to call a real-world REST API from Python
-  - Robust error handling (timeouts, HTTP errors, bad JSON)
-  - How to normalise the JSON response into a clean DataFrame
-  - Why you save API responses to disk immediately (so you
-    don't hammer the API every time you re-run analysis)
-
-AUTHOR: Bluestock Fintech Internship Capstone 2026
-============================================================
-"""
-
 import time
 import json
 from pathlib import Path
@@ -86,14 +58,14 @@ def fetch_nav(scheme_code: int, scheme_name: str) -> pd.DataFrame | None:
             # ── Validate the response structure ──────────────
             # The API can return { "status": "ERROR" } for invalid codes
             if payload.get("status") != "SUCCESS":
-                print(f"❌  API error: {payload.get('status')}")
+                print(f"  API error: {payload.get('status')}")
                 return None
 
             data_records = payload.get("data", [])
             meta         = payload.get("meta", {})
 
             if not data_records:
-                print("❌  Empty data array returned")
+                print("  Empty data array returned")
                 return None
 
             # ── Build DataFrame ───────────────────────────────
@@ -114,7 +86,7 @@ def fetch_nav(scheme_code: int, scheme_name: str) -> pd.DataFrame | None:
             df.insert(1, "scheme_name",  meta.get("scheme_name", scheme_name))
 
             date_range = f"{df['date'].min().date()} → {df['date'].max().date()}"
-            print(f"✅  {len(df):,} rows | {date_range}")
+            print(f"  {len(df):,} rows | {date_range}")
 
             return df
 
@@ -126,10 +98,10 @@ def fetch_nav(scheme_code: int, scheme_name: str) -> pd.DataFrame | None:
         except requests.exceptions.ConnectionError:
             print(f"🔌 Connection error (attempt {attempt})")
         except json.JSONDecodeError:
-            print("❌  Invalid JSON in response")
+            print("  Invalid JSON in response")
             break
         except Exception as exc:
-            print(f"❌  Unexpected error: {exc}")
+            print(f"  Unexpected error: {exc}")
             break
 
         if attempt < RETRY_COUNT:
@@ -154,7 +126,7 @@ def save_to_csv(df: pd.DataFrame, scheme_name: str) -> Path:
     filepath  = RAW_DIR / filename
 
     df.to_csv(filepath, index=False, date_format="%Y-%m-%d")
-    print(f"  💾 Saved: {filepath.name}  ({df.memory_usage(deep=True).sum() // 1024} KB)")
+    print(f" Saved: {filepath.name}  ({df.memory_usage(deep=True).sum() // 1024} KB)")
     return filepath
 
 
@@ -196,14 +168,14 @@ def run_live_nav_fetch() -> dict[str, pd.DataFrame]:
         combined = pd.concat(all_frames, ignore_index=True)
         combined_path = RAW_DIR / "live_nav_combined.csv"
         combined.to_csv(combined_path, index=False, date_format="%Y-%m-%d")
-        print(f"\n  📦 Combined file: live_nav_combined.csv ({len(combined):,} rows)")
+        print(f"\n Combined file: live_nav_combined.csv ({len(combined):,} rows)")
 
     # ── Summary ──────────────────────────────────────────────
     print(f"\n{sep}")
     print("  FETCH SUMMARY")
     print(sep)
-    print(f"  ✅  Success : {len(results)} schemes")
-    print(f"  ❌  Failed  : {len(failed)} schemes")
+    print(f"  Success : {len(results)} schemes")
+    print(f"  Failed  : {len(failed)} schemes")
     if failed:
         print(f"  Failed schemes: {failed}")
 
@@ -235,7 +207,7 @@ def load_prefetched_nav() -> dict[str, pd.DataFrame]:
             df["nav"] = pd.to_numeric(df["nav"], errors="coerce")
             df = df.sort_values("date").reset_index(drop=True)
             loaded[name] = df
-            print(f"  ✅  {name}: {len(df):,} rows | "
+            print(f"  {name}: {len(df):,} rows | "
                   f"{df['date'].min().date()} → {df['date'].max().date()}")
     return loaded
 

@@ -1,9 +1,3 @@
-"""
-Bluestock Fintech — Day 4: compute_metrics.py
-Compute CAGR, Sharpe, Sortino, Alpha, Beta, MaxDrawdown, VaR, CVaR.
-Run: python scripts/compute_metrics.py
-"""
-
 from pathlib import Path
 import sqlite3
 import pandas as pd
@@ -168,7 +162,7 @@ def run_metrics():
     print(metrics[cols].head(10).to_string())
 
     print(f"\n{sep}")
-    print("  Day 4: Metrics Complete ✅")
+    print("  Day 4: Metrics Complete")
     print(sep)
     return metrics
 
