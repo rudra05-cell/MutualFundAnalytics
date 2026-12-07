@@ -163,7 +163,7 @@ fact_sip_industry -- 48 rows: monthly SIP stats
 
 ## Author
 
-**[Your Name]**
+**Rudra Pawar**
 Data Analyst Intern — Bluestock Fintech Pvt. Ltd.
 Capstone Project — June 2026
 
