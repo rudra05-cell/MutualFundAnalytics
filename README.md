@@ -99,7 +99,7 @@ python scripts/etl_pipeline.py
 
 ---
 
-## 📊 Datasets
+## Datasets
 
 | File | Rows | Description |
 |------|------|-------------|
