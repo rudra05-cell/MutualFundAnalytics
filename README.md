@@ -1,4 +1,4 @@
-# 📊 Bluestock Fintech — Mutual Fund Analytics Platform
+# Bluestock Fintech — Mutual Fund Analytics Platform
 ### Capstone Project | Internship 2026
 
 > **A full-stack Mutual Fund Analytics Platform** — ETL pipeline, relational database,
@@ -7,13 +7,13 @@
 
 ---
 
-## 🏢 Company
+## Company
 **Bluestock Fintech Pvt. Ltd.** — Democratising investment analytics for retail and
 institutional investors in India.
 
 ---
 
-## 📌 Project Objectives
+## Project Objectives
 
 | # | Objective | Outcome |
 |---|-----------|---------|
@@ -28,7 +28,7 @@ institutional investors in India.
 
 ---
 
-## 📁 Folder Structure
+## Folder Structure
 
 ```
 bluestock_mf_capstone/
@@ -118,7 +118,7 @@ All data sourced from publicly available AMFI India, mfapi.in, NSE/BSE data.
 
 ---
 
-## 🧮 Key Metrics Computed
+## Key Metrics Computed
 
 - **CAGR** — 1yr, 3yr, 5yr compound annual growth rates
 - **Sharpe Ratio** — Risk-adjusted return (Rf = 6.5%)
@@ -131,7 +131,7 @@ All data sourced from publicly available AMFI India, mfapi.in, NSE/BSE data.
 
 ---
 
-## 📈 Dashboard Pages (Power BI)
+## Dashboard Pages (Power BI)
 
 | Page | Focus |
 |------|-------|
@@ -142,7 +142,7 @@ All data sourced from publicly available AMFI India, mfapi.in, NSE/BSE data.
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 ```sql
 dim_fund          -- 40 rows:  fund metadata
@@ -155,7 +155,7 @@ fact_aum          -- 90 rows: quarterly AUM
 fact_sip_industry -- 48 rows: monthly SIP stats
 ```
 
-> ⚠️ **Note:** `*.db` files are in `.gitignore`. To recreate the database,
+> **Note:** `*.db` files are in `.gitignore`. To recreate the database,
 > run `python scripts/etl_pipeline.py` after cloning.
 
 ---
@@ -166,7 +166,7 @@ Capstone Project — June 2026
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 All data is sourced from publicly available information (AMFI India, NSE, BSE, mfapi.in).
 This project is for **educational purposes only** and does not constitute financial advice.
